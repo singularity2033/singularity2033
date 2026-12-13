@@ -1,37 +1,29 @@
-## Selected work
-
 <div align="center">
 
-<p align="center">
-  <a href="https://www.gitskins.com/github-profile-readme-generator?utm_source=github_readme&amp;utm_medium=readme&amp;utm_campaign=header_image&amp;utm_content=singularity2033"><img src="https://www.gitskins.com/api/section/hero?username=singularity2033&theme=neon&avatar=https%3A%2F%2Favatars.githubusercontent.com%2Fu%2F337681047%3Fu%3Ded92c11cf5c28a0395416885683033ec4a764363%26v%3D4" alt="singularity2033 hero visual" /></a>
-</p>
+# S I N G U L A R I T Y // 2033
 
-<p><b>Freelance developer or consultant</b></p>
+**ENGINEERING · COMPUTATION · SYSTEMS**
+
+<a href="https://singularity2033.github.io/singularity2033/">
+  <img src="./assets/command-center-preview.svg" width="100%" alt="Open the SINGULARITY 2033 Command Center"/>
+</a>
+
+**[ ⟶ ACCESS COMMAND CENTER ](https://singularity2033.github.io/singularity2033/)**
 
 </div>
 
-## The idea behind the work
+---
 
-> Building useful things and learning in public.
+### SYSTEMS / ACTIVE WORK
 
-- 👥 **1** followers · **1** following
+| SYSTEM | DOMAIN | ACCESS |
+|---|---|---|
+| Thermal Intelligence | Predictive thermal control for AI infrastructure | [Repository](https://github.com/singularity2033/thermal-intelligence) |
+| Singularity | Computational neuroscience and intelligence systems | [GitHub](https://github.com/singularity2033) |
+| Command Center | Live GitHub intelligence, local telemetry and interactive controls | [Launch ↗](https://singularity2033.github.io/singularity2033/) |
 
-*Small, useful work over vague claims.*
+### OPERATING PRINCIPLE
 
-## Case studies
+> Build useful systems. Understand them deeply. Ship measurable work.
 
-Public projects are being indexed.
-
-## Creative toolkit
-
-No public language data yet — building the first project in the open.
-
-## Make something memorable
-
-<p align="center">
-  <img src="https://www.gitskins.com/api/section/social?username=singularity2033&theme=neon&avatar=https%3A%2F%2Favatars.githubusercontent.com%2Fu%2F337681047%3Fu%3Ded92c11cf5c28a0395416885683033ec4a764363%26v%3D4" alt="singularity2033 social visual" />
-</p>
-
-<a href="https://github.com/singularity2033">GitHub</a>
-
-<p align="center"><sub>singularity2033 · Creative portfolio generated with <a href="https://www.gitskins.com/github-profile-readme-generator?utm_source=github_readme&amp;utm_medium=readme&amp;utm_campaign=footer&amp;utm_content=singularity2033">GitSkins</a></sub></p>
+<sub>singularity2033 · PUBLIC NODE · 2033</sub>
