@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050a10">
+<meta name="description" content="SINGULARITY 2033 — personal cybernetic command center.">
+<title>SINGULARITY // COMMAND CENTER</title>
+<style>
+:root{color-scheme:dark;--bg:#05090f;--panel:#09131d;--panel2:#0b1924;--line:#12384a;--cyan:#00eaff;--blue:#168bff;--mint:#4dffd2;--muted:#668494;--text:#d9f6ff;--red:#ff4e70;--amber:#ffc857;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 55% -20%,#0b3040 0,transparent 44%),var(--bg);color:var(--text);font-family:var(--mono);font-size:12px;min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;background-image:linear-gradient(rgba(0,234,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(0,234,255,.05) 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(to bottom,black,transparent 90%)}
+button,input{font:inherit}button{cursor:pointer;color:var(--cyan);background:#07141e;border:1px solid #15516a;padding:8px 12px;letter-spacing:.08em;text-transform:uppercase;transition:.18s}button:hover{background:#0c2a38;border-color:var(--cyan);box-shadow:0 0 16px #00eaff24}button:focus-visible,input:focus-visible{outline:1px solid var(--cyan);outline-offset:3px}
+.shell{max-width:1600px;margin:auto;padding:18px;position:relative}.topline{display:flex;justify-content:space-between;align-items:center;gap:14px;border-bottom:1px solid var(--line);padding:4px 2px 14px;color:var(--muted);font-size:10px;letter-spacing:.16em}.brand{display:flex;align-items:center;gap:12px}.sigil{width:38px;height:38px;border:1px solid var(--cyan);border-radius:50%;display:grid;place-items:center;color:var(--cyan);font-size:18px;box-shadow:0 0 20px #00eaff26,inset 0 0 14px #00eaff1c}.brand strong{display:block;color:var(--cyan);font-size:15px;letter-spacing:.2em}.brand small{color:var(--muted);font-size:9px}.topmeta{display:flex;align-items:center;gap:18px}.live{color:var(--mint)}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 10px var(--mint);margin-right:7px;animation:pulse 1.5s infinite}@keyframes pulse{50%{opacity:.35;box-shadow:0 0 2px var(--mint)}}
+.hero{display:grid;grid-template-columns:1.4fr .6fr;gap:14px;margin:18px 0}.hero-main,.hero-side,.panel{background:linear-gradient(145deg,#0a1a25e8,#07111aee);border:1px solid var(--line);position:relative;overflow:hidden}.hero-main{padding:22px 24px;min-height:154px}.hero-main:after{content:"";position:absolute;width:300px;height:300px;border:1px solid #00eaff18;border-radius:50%;right:-70px;top:-190px;box-shadow:0 0 0 22px #00eaff08,0 0 0 44px #00eaff05}.eyebrow{color:var(--mint);letter-spacing:.24em;font-size:10px}.hero h1{font-size:clamp(25px,4vw,48px);line-height:1;margin:12px 0;color:#e8fcff;letter-spacing:.06em;text-shadow:0 0 24px #00d9ff4d}.hero h1 span{color:var(--cyan)}.hero p{color:#8fb3c2;max-width:650px;line-height:1.7;margin:0}.hero-side{padding:18px;display:flex;flex-direction:column;justify-content:space-between;min-height:154px;background:radial-gradient(circle at 75% 35%,#06475b66,transparent 38%),#07131d}.clock{font-size:25px;color:var(--cyan);letter-spacing:.08em}.date{color:var(--muted);margin-top:5px}.hero-side .sysline{display:flex;justify-content:space-between;color:var(--muted);font-size:9px;letter-spacing:.12em}
+.statusbar{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.chip{border:1px solid var(--line);padding:7px 10px;background:#07121a;color:var(--muted);font-size:9px;letter-spacing:.12em}.chip b{color:var(--cyan);font-weight:500;margin-left:7px}.chip.ok b{color:var(--mint)}.chip.warn b{color:var(--amber)}
+.grid{display:grid;grid-template-columns:1.05fr 1.35fr 1fr;gap:12px}.col{display:grid;gap:12px;align-content:start}.panel{padding:14px;min-width:0}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #123040;padding-bottom:10px;margin-bottom:12px}.panel-title{color:var(--cyan);font-size:11px;letter-spacing:.16em}.panel-code{font-size:9px;color:#4b7182}.metric-row{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.metric{background:#07121b;border:1px solid #102c3a;padding:11px}.metric label{display:block;color:var(--muted);font-size:9px;letter-spacing:.12em}.metric strong{display:block;font-size:22px;color:var(--text);margin:7px 0 3px;font-weight:500}.metric small{color:var(--muted);font-size:9px}.meter{height:3px;background:#122a36;margin-top:9px;overflow:hidden}.meter i{display:block;height:100%;background:linear-gradient(90deg,#087ca5,var(--cyan));box-shadow:0 0 9px var(--cyan);width:40%;transition:width .5s}
+.gauge-wrap{display:flex;align-items:center;justify-content:center;padding:8px}.gauge{width:170px;height:170px;border-radius:50%;border:1px solid #0f5064;display:grid;place-items:center;position:relative;background:repeating-conic-gradient(from 0deg,#0d5367 0deg 1deg,transparent 1deg 12deg),radial-gradient(circle,#07131d 55%,#0a2633 56%,#07131d 68%);box-shadow:0 0 30px #00dfff12,inset 0 0 24px #00dfff10}.gauge:before,.gauge:after{content:"";position:absolute;border:1px solid #00dfff55;border-radius:50%;inset:15px;animation:spin 18s linear infinite}.gauge:after{inset:31px;border-style:dashed;animation-direction:reverse;animation-duration:30s}@keyframes spin{to{transform:rotate(360deg)}}.gauge-core{text-align:center;z-index:1}.gauge-core b{display:block;font-size:28px;color:var(--cyan);font-weight:500}.gauge-core small{font-size:8px;color:var(--muted);letter-spacing:.16em}
+.radar{height:230px;position:relative;overflow:hidden;background:radial-gradient(circle,#0a2632 0,#07131c 65%);border:1px solid #123a4a}.radar:before{content:"";position:absolute;inset:10%;border-radius:50%;border:1px solid #1a6578;background:linear-gradient(90deg,transparent 49.7%,#1b5264 50%,transparent 50.3%),linear-gradient(transparent 49.7%,#1b5264 50%,transparent 50.3%),radial-gradient(circle,transparent 24%,#16485a 24.5%,transparent 25%,transparent 49%,#16485a 49.5%,transparent 50%)}.sweep{position:absolute;left:50%;top:50%;width:44%;height:44%;transform-origin:0 0;background:conic-gradient(from 0deg,#00eaff55,transparent 72deg);border-right:1px solid #00eaff;animation:spin 5s linear infinite}.radar-dot{position:absolute;width:5px;height:5px;background:var(--mint);border-radius:50%;box-shadow:0 0 9px var(--mint)}.radar-label{position:absolute;bottom:8px;left:10px;color:#4f8192;font-size:8px}
+.chart{width:100%;height:116px;display:block}.github-stat{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.github-stat div{padding:9px 6px;background:#07121b;border:1px solid #102c3a;text-align:center}.github-stat b{display:block;color:var(--cyan);font-size:19px;font-weight:500}.github-stat span{color:var(--muted);font-size:8px;letter-spacing:.1em}.repo-list,.event-list{display:grid;gap:7px}.repo,.event{background:#07121b;border:1px solid #102c3a;padding:9px}.repo a{color:#bcefff;text-decoration:none}.repo a:hover{color:var(--cyan)}.repo small,.event small{display:block;color:var(--muted);margin-top:5px;line-height:1.5}.repo-meta{display:flex;gap:12px;color:#6d9aaa;font-size:9px;margin-top:7px}.terminal{background:#03080d;border:1px solid #143342;min-height:190px;padding:11px;display:flex;flex-direction:column}.terminal-output{height:145px;overflow:auto;line-height:1.7;color:#8eb5c4;font-size:10px}.terminal-output .accent{color:var(--mint)}.terminal-output .error{color:var(--red)}.terminal-input{display:flex;border-top:1px solid #123040;padding-top:8px;gap:7px}.terminal-input span{color:var(--mint)}.terminal-input input{background:transparent;border:0;outline:0;color:var(--cyan);width:100%;min-width:0}.alert-form{display:flex;gap:7px}.alert-form input{min-width:0;flex:1;background:#06121a;border:1px solid #164052;color:var(--text);padding:8px}.alert-list{display:grid;gap:6px;margin-top:9px}.alert-item{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#07121b;border:1px solid #143342;padding:8px}.alert-item button{padding:4px 7px;color:var(--red);border-color:#643047}.control-row{display:flex;gap:7px;flex-wrap:wrap}.control-row button{font-size:9px}.small-note{color:#5d7e8d;font-size:9px;line-height:1.6}.feed-status{color:var(--mint)}.feed-status.bad{color:var(--amber)}.footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#456575;font-size:9px;letter-spacing:.1em;padding:17px 2px 5px;border-top:1px solid var(--line);margin-top:16px}.hide{display:none!important}.scanline{position:absolute;left:0;right:0;height:1px;background:#00eaff18;top:-2px;animation:scan 8s linear infinite;pointer-events:none}@keyframes scan{to{top:100%}}
+@media(max-width:1050px){.grid{grid-template-columns:1fr 1fr}.col:last-child{grid-column:1/-1;grid-template-columns:1fr 1fr}.hero{grid-template-columns:1fr}.hero-side{min-height:110px}}
+@media(max-width:680px){.shell{padding:10px}.grid,.col:last-child{grid-template-columns:1fr}.col:last-child{grid-column:auto}.topmeta{gap:8px;font-size:9px}.topmeta .hide-mobile{display:none}.hero-main{padding:17px}.hero h1{font-size:28px}.clock{font-size:21px}.statusbar{gap:5px}.chip{padding:6px 7px}.metric strong{font-size:19px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="topline">
+  <div class="brand"><div class="sigil">⌘</div><div><strong>SINGULARITY<span style="color:#668494">/2033</span></strong><small>PERSONAL SYSTEMS INTERFACE · BUILD 001</small></div></div>
+  <div class="topmeta"><span class="live"><i class="dot"></i>UPLINK ACTIVE</span><span class="hide-mobile" id="netState">NETWORK: CHECKING</span><span id="utcClock">--:--:-- UTC</span></div>
+</header>
+
+<section class="hero">
+  <div class="hero-main"><div class="scanline"></div><div class="eyebrow">◈ COMMAND INTERFACE / PUBLIC NODE</div><h1>CONTROL<span> THE</span><br>COMPLEX.</h1><p>A personal engineering command center. Live public GitHub intelligence, local machine telemetry, system controls and project operations — one interface.</p></div>
+  <div class="hero-side"><div><div class="eyebrow">LOCAL TIME / SYSTEM CLOCK</div><div class="clock" id="localClock">--:--:--</div><div class="date" id="localDate">Synchronizing…</div></div><div class="sysline"><span>NODE: S2033-01</span><span>PROTOCOL: HTTPS</span><span>REV: 1.0.0</span></div></div>
+</section>
+
+<div class="statusbar">
+  <div class="chip ok">CORE <b>ONLINE</b></div><div class="chip ok">GITHUB <b id="ghChip">CONNECTING</b></div><div class="chip">LOCAL AGENT <b id="agentChip">NOT LINKED</b></div><div class="chip">SECURITY <b>READ-ONLY WEB</b></div><div class="chip warn">HARDWARE <b id="hardwareChip">AWAITING AGENT</b></div>
+</div>
+
+<main class="grid">
+  <section class="col">
+    <article class="panel"><div class="panel-head"><span class="panel-title">01 / SYSTEM TELEMETRY</span><span class="panel-code">LOCAL NODE</span></div>
+      <div class="metric-row">
+        <div class="metric"><label>CPU LOAD</label><strong id="cpuVal">--%</strong><small id="cpuMeta">Connect local agent</small><div class="meter"><i id="cpuBar" style="width:0"></i></div></div>
+        <div class="metric"><label>MEMORY USED</label><strong id="memVal">--%</strong><small id="memMeta">Connect local agent</small><div class="meter"><i id="memBar" style="width:0"></i></div></div>
+        <div class="metric"><label>GPU LOAD</label><strong id="gpuVal">--%</strong><small id="gpuMeta">NVIDIA telemetry</small><div class="meter"><i id="gpuBar" style="width:0"></i></div></div>
+        <div class="metric"><label>NETWORK RTT</label><strong id="rttVal">-- ms</strong><small>GitHub API probe</small><div class="meter"><i id="rttBar" style="width:0"></i></div></div>
+      </div>
+      <p class="small-note" id="telemetryNote">Hardware readings are not fabricated. Start the optional local Python agent to expose real CPU, memory and NVIDIA GPU metrics to this page.</p>
+    </article>
+    <article class="panel"><div class="panel-head"><span class="panel-title">02 / NODE DIAGNOSTICS</span><span class="panel-code">CAPABILITIES</span></div>
+      <div class="metric-row">
+        <div class="metric"><label>LOGICAL CORES</label><strong id="coresVal">--</strong><small>Browser-reported</small></div>
+        <div class="metric"><label>DEVICE MEMORY</label><strong id="deviceMemVal">--</strong><small>Approx. browser hint</small></div>
+        <div class="metric"><label>DISPLAY</label><strong id="displayVal">--</strong><small>Viewport resolution</small></div>
+        <div class="metric"><label>WEBGL</label><strong id="webglVal">--</strong><small>Graphics capability</small></div>
+      </div>
+      <div class="control-row" style="margin-top:12px"><button id="refreshBtn">↻ Refresh telemetry</button><button id="agentHelpBtn">Agent setup</button></div>
+    </article>
+    <article class="panel"><div class="panel-head"><span class="panel-title">03 / ALERT SYSTEM</span><span class="panel-code">LOCAL CONTROLS</span></div>
+      <form class="alert-form" id="alertForm"><input id="alertInput" maxlength="100" placeholder="Create a system alert…" required><button type="submit">Set</button></form>
+      <div class="alert-list" id="alertList"><div class="small-note">No active alerts.</div></div>
+    </article>
+  </section>
+
+  <section class="col">
+    <article class="panel"><div class="panel-head"><span class="panel-title">04 / SYSTEM RADAR</span><span class="panel-code">ANIMATED VISUALIZER</span></div>
+      <div class="radar"><div class="sweep"></div><i class="radar-dot" style="left:61%;top:34%"></i><i class="radar-dot" style="left:34%;top:62%;background:#00aaff"></i><i class="radar-dot" style="left:70%;top:70%;background:#ffc857"></i><span class="radar-label">SCAN ACTIVE · VISUAL ONLY / NO NETWORK SCANNING</span></div>
+    </article>
+    <article class="panel"><div class="panel-head"><span class="panel-title">05 / GITHUB INTELLIGENCE</span><span class="panel-code">PUBLIC API · @singularity2033</span></div>
+      <div class="github-stat"><div><b id="followers">--</b><span>FOLLOWERS</span></div><div><b id="reposCount">--</b><span>PUBLIC REPOS</span></div><div><b id="following">--</b><span>FOLLOWING</span></div></div>
+      <div style="display:flex;justify-content:space-between;margin:13px 0 8px"><span class="small-note">PUBLIC REPOSITORIES</span><span class="small-note" id="ghUpdated">WAITING FOR API</span></div>
+      <div class="repo-list" id="repoList"><div class="small-note">Loading public repository data…</div></div>
+      <div class="control-row" style="margin-top:10px"><button id="githubRefresh">↻ Sync GitHub</button><button id="githubProfile">Open profile ↗</button></div>
+    </article>
+    <article class="panel"><div class="panel-head"><span class="panel-title">06 / ACTIVITY STREAM</span><span class="panel-code">PUBLIC EVENTS</span></div><div class="event-list" id="eventList"><div class="small-note">Loading recent public activity…</div></div></article>
+  </section>
+
+  <section class="col">
+    <article class="panel"><div class="panel-head"><span class="panel-title">07 / SIGNAL ANALYSIS</span><span class="panel-code">NETWORK PROBE</span></div>
+      <div class="gauge-wrap"><div class="gauge"><div class="gauge-core"><b id="signalVal">--</b><small>API RTT / MS</small></div></div></div>
+      <canvas class="chart" id="signalChart" width="520" height="150"></canvas>
+      <div class="small-note">Latency samples are measured from this browser to the GitHub public API. This is not an internet-wide network monitor.</div>
+    </article>
+    <article class="panel"><div class="panel-head"><span class="panel-title">08 / PROJECT CONTROL</span><span class="panel-code">MISSION DIRECTORY</span></div>
+      <div class="repo-list">
+        <div class="repo"><a href="https://github.com/singularity2033/thermal-intelligence" target="_blank" rel="noreferrer">THERMAL INTELLIGENCE ↗</a><small>Predictive thermal management for AI infrastructure.</small><div class="repo-meta"><span>DOMAIN: THERMAL SYSTEMS</span><span>STATE: R&D</span></div></div>
+        <div class="repo"><a href="https://github.com/singularity2033" target="_blank" rel="noreferrer">SINGULARITY ↗</a><small>Computational neuroscience, intelligence systems and research.</small><div class="repo-meta"><span>DOMAIN: COMPUTATION</span><span>STATE: EXPLORATION</span></div></div>
+        <div class="repo"><a href="https://github.com/singularity2033?tab=repositories" target="_blank" rel="noreferrer">REPOSITORY INDEX ↗</a><small>Browse public engineering work and source code.</small><div class="repo-meta"><span>DOMAIN: OPEN SOURCE</span><span>STATE: PUBLIC</span></div></div>
+      </div>
+    </article>
+    <article class="panel"><div class="panel-head"><span class="panel-title">09 / COMMAND TERMINAL</span><span class="panel-code">LOCAL UI COMMANDS</span></div>
+      <div class="terminal"><div class="terminal-output" id="terminalOutput"><div class="accent">SINGULARITY OS // WEB CONSOLE</div><div>Type <b>help</b> to inspect available commands.</div><div>Session initialized. No privileged system commands are exposed.</div></div><form class="terminal-input" id="terminalForm"><span>root@singularity:~$</span><input id="terminalInput" autocomplete="off" spellcheck="false" aria-label="Terminal command"></form></div>
+    </article>
+  </section>
+</main>
+
+<footer class="footer"><span>SINGULARITY 2033 · ENGINEERED FOR SIGNAL</span><span>NO TRACKING · NO REMOTE COMMAND EXECUTION</span><span id="lastSync">LAST SYNC: —</span></footer>
+</div>
+<script>
+"use strict";
+const USER="singularity2033";
+const $=id=>document.getElementById(id);
+const samples=[];
+const fmt=n=>new Intl.NumberFormat().format(n||0);
+function clock(){const d=new Date();$("localClock").textContent=d.toLocaleTimeString();$("localDate").textContent=d.toLocaleDateString(undefined,{weekday:"long",year:"numeric",month:"long",day:"numeric"});$("utcClock").textContent=d.toISOString().slice(11,19)+" UTC"}
+setInterval(clock,1000);clock();
+
+function diagnostics(){
+ $("coresVal").textContent=navigator.hardwareConcurrency||"N/A";
+ $("deviceMemVal").textContent=navigator.deviceMemory?("~"+navigator.deviceMemory+" GB"):"N/A";
+ $("displayVal").textContent=window.innerWidth+" × "+window.innerHeight;
+ let gl=null;try{const c=document.createElement("canvas");gl=c.getContext("webgl");}catch(e){}
+ $("webglVal").textContent=gl?"AVAILABLE":"UNAVAILABLE";
+}
+diagnostics();window.addEventListener("resize",diagnostics);
+
+function drawChart(){
+ const c=$("signalChart"),ctx=c.getContext("2d"),w=c.width,h=c.height;ctx.clearRect(0,0,w,h);
+ ctx.strokeStyle="#123545";ctx.lineWidth=1;for(let y=20;y<h;y+=30){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}
+ if(samples.length<2)return;const max=Math.max(120,...samples)*1.2;
+ ctx.beginPath();samples.forEach((v,i)=>{const x=i*(w/(Math.max(1,samples.length-1))),y=h-12-(v/max)*(h-28);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.strokeStyle="#00eaff";ctx.lineWidth=2;ctx.shadowColor="#00eaff";ctx.shadowBlur=8;ctx.stroke();ctx.shadowBlur=0;
+}
+async function probe(){
+ const start=performance.now();try{await fetch("https://api.github.com/rate_limit",{cache:"no-store"});const ms=Math.round(performance.now()-start);$("rttVal").textContent=ms+" ms";$("signalVal").textContent=ms;samples.push(ms);if(samples.length>32)samples.shift();$("rttBar").style.width=Math.min(100,ms/3)+"%";$("netState").textContent="NETWORK: "+ms+" MS";drawChart();}catch(e){$("netState").textContent="NETWORK: OFFLINE"}
+}
+function showHardware(data){
+ if(!data||!data.ok)return;
+ $("agentChip").textContent="CONNECTED";$("hardwareChip").textContent="LIVE SENSORS";$("telemetryNote").textContent="Live readings from your local machine agent. GPU metrics appear when NVIDIA nvidia-smi is available.";
+ $("cpuVal").textContent=data.cpu_percent==null?"N/A":Math.round(data.cpu_percent)+"%";$("cpuBar").style.width=(data.cpu_percent||0)+"%";$("cpuMeta").textContent=data.cpu_name||"CPU";
+ $("memVal").textContent=data.memory_percent==null?"N/A":Math.round(data.memory_percent)+"%";$("memBar").style.width=(data.memory_percent||0)+"%";$("memMeta").textContent=data.memory_used_gb+" / "+data.memory_total_gb+" GB";
+ if(data.gpu){$("gpuVal").textContent=data.gpu.utilization==null?"N/A":data.gpu.utilization+"%";$("gpuBar").style.width=(data.gpu.utilization||0)+"%";$("gpuMeta").textContent=data.gpu.name+" · "+(data.gpu.temperature==null?"--":data.gpu.temperature+"°C");}
+}
+async function getHardware(){
+ try{const r=await fetch("http://127.0.0.1:8765/telemetry",{cache:"no-store"});if(!r.ok)throw Error("agent unavailable");showHardware(await r.json());}
+ catch(e){$("agentChip").textContent="NOT LINKED";$("hardwareChip").textContent="AWAITING AGENT"}
+}
+async function refreshTelemetry(){diagnostics();await Promise.all([probe(),getHardware()]);$("lastSync").textContent="LAST SYNC: "+new Date().toLocaleTimeString()}
+$("refreshBtn").addEventListener("click",refreshTelemetry);
+$("agentHelpBtn").addEventListener("click",()=>{addTerminal("LOCAL AGENT SETUP: download this repository, run python agent/server.py, then refresh telemetry. Read command-center/README.md for details.","accent")});
+
+function safeText(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+async function loadGitHub(){
+ $("ghChip").textContent="SYNCING";
+ try{
+  const headers={"Accept":"application/vnd.github+json"};
+  const [u,r,e]=await Promise.all([
+   fetch("https://api.github.com/users/"+USER,{headers,cache:"no-store"}),
+   fetch("https://api.github.com/users/"+USER+"/repos?sort=updated&per_page=6",{headers,cache:"no-store"}),
+   fetch("https://api.github.com/users/"+USER+"/events/public?per_page=5",{headers,cache:"no-store"})
+  ]);
+  if(!u.ok||!r.ok)throw Error("GitHub API returned "+u.status);
+  const user=await u.json(),repos=await r.json(),events=e.ok?await e.json():[];
+  $("followers").textContent=fmt(user.followers);$("following").textContent=fmt(user.following);$("reposCount").textContent=fmt(user.public_repos);
+  $("repoList").innerHTML=repos.slice(0,6).map(x=>'<div class="repo"><a href="'+safeText(x.html_url)+'" target="_blank" rel="noreferrer">'+safeText(x.name.toUpperCase())+' ↗</a><small>'+safeText(x.description||"No description published.")+'</small><div class="repo-meta"><span>★ '+fmt(x.stargazers_count)+'</span><span>⑂ '+fmt(x.forks_count)+'</span><span>'+(x.language?safeText(x.language):"SOURCE")+'</span></div></div>').join("")||'<div class="small-note">No public repositories found.</div>';
+  $("eventList").innerHTML=events.slice(0,5).map(x=>'<div class="event"><span class="feed-status">● '+safeText(x.type.replace("Event","").toUpperCase())+'</span><small>'+safeText((x.repo&&x.repo.name)||"GitHub activity")+' · '+new Date(x.created_at).toLocaleString()+'</small></div>').join("")||'<div class="small-note">No recent public events returned.</div>';
+  $("ghChip").textContent="ONLINE";$("ghUpdated").textContent="UPDATED "+new Date().toLocaleTimeString();
+ }catch(err){$("ghChip").textContent="API LIMITED";$("repoList").innerHTML='<div class="small-note">GitHub API unavailable or rate-limited. Try Sync GitHub again later.</div>';addTerminal("GitHub sync: "+err.message,"error")}
+}
+$("githubRefresh").addEventListener("click",loadGitHub);
+$("githubProfile").addEventListener("click",()=>window.open("https://github.com/"+USER,"_blank","noopener"));
+const alertsKey="singularity2033-alerts";
+function renderAlerts(){let a=[];try{a=JSON.parse(localStorage.getItem(alertsKey)||"[]")}catch(e){}$("alertList").innerHTML=a.length?a.map((x,i)=>'<div class="alert-item"><span>◈ '+safeText(x.text)+' <small style="color:#648798">· '+safeText(x.time)+'</small></span><button data-index="'+i+'" aria-label="Dismiss alert">×</button></div>').join(""):'<div class="small-note">No active alerts.</div>';$("alertList").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{a.splice(Number(b.dataset.index),1);localStorage.setItem(alertsKey,JSON.stringify(a));renderAlerts()}))}
+$("alertForm").addEventListener("submit",e=>{e.preventDefault();const v=$("alertInput").value.trim();if(!v)return;let a=[];try{a=JSON.parse(localStorage.getItem(alertsKey)||"[]")}catch(x){}a.unshift({text:v,time:new Date().toLocaleTimeString()});localStorage.setItem(alertsKey,JSON.stringify(a.slice(0,8)));$("alertInput").value="";renderAlerts();addTerminal("Alert registered: "+v,"accent")});renderAlerts();
+
+function addTerminal(text,cls){const out=$("terminalOutput"),line=document.createElement("div");if(cls)line.className=cls;line.textContent=text;out.appendChild(line);out.scrollTop=out.scrollHeight}
+function command(raw){const c=raw.trim().toLowerCase();if(!c)return;addTerminal("root@singularity:~$ "+raw);
+ if(c==="help"){addTerminal("COMMANDS: help · status · github · repos · alerts · clear · time · open github · open thermal","accent")}
+ else if(c==="status"){addTerminal("CORE: ONLINE | GITHUB: "+$("ghChip").textContent+" | LOCAL AGENT: "+$("agentChip").textContent+" | MODE: READ-ONLY","accent")}
+ else if(c==="github"){loadGitHub();addTerminal("GitHub public data sync requested.","accent")}
+ else if(c==="repos"){window.open("https://github.com/"+USER+"?tab=repositories","_blank","noopener");addTerminal("Opening public repository index.","accent")}
+ else if(c==="alerts"){addTerminal("Active alerts: "+JSON.parse(localStorage.getItem(alertsKey)||"[]").length)}
+ else if(c==="time"){addTerminal(new Date().toString(),"accent")}
+ else if(c==="open github"){window.open("https://github.com/"+USER,"_blank","noopener");addTerminal("Opening GitHub profile.","accent")}
+ else if(c==="open thermal"){window.open("https://github.com/"+USER+"/thermal-intelligence","_blank","noopener");addTerminal("Opening Thermal Intelligence repository.","accent")}
+ else if(c==="clear"){$("terminalOutput").innerHTML="";return}
+ else addTerminal("Unknown command. Type help.","error");
+}
+$("terminalForm").addEventListener("submit",e=>{e.preventDefault();const v=$("terminalInput").value;$("terminalInput").value="";command(v)});
+refreshTelemetry();loadGitHub();setInterval(refreshTelemetry,15000);setInterval(loadGitHub,300000);
+</script>
+</body>
+</html>
