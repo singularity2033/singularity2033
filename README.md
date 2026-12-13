@@ -4,11 +4,11 @@
 
 **ENGINEERING · COMPUTATION · SYSTEMS**
 
-<a href="https://singularity2033.github.io/singularity2033/">
+<a href="https://singularity2033.github.io/">
   <img src="./assets/command-center-preview.svg" width="100%" alt="Open the SINGULARITY 2033 Command Center"/>
 </a>
 
-**[ ⟶ ACCESS COMMAND CENTER ](https://singularity2033.github.io/singularity2033/)**
+**[ ⟶ ACCESS COMMAND CENTER ](https://singularity2033.github.io/)**
 
 </div>
 
@@ -20,7 +20,7 @@
 |---|---|---|
 | Thermal Intelligence | Predictive thermal control for AI infrastructure | [Repository](https://github.com/singularity2033/thermal-intelligence) |
 | Singularity | Computational neuroscience and intelligence systems | [GitHub](https://github.com/singularity2033) |
-| Command Center | Live GitHub intelligence, local telemetry and interactive controls | [Launch ↗](https://singularity2033.github.io/singularity2033/) |
+| Command Center | Live GitHub intelligence, local telemetry and interactive controls | [Launch ↗](https://singularity2033.github.io/) |
 
 ### OPERATING PRINCIPLE
 
