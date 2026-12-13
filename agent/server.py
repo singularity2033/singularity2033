@@ -90,7 +90,7 @@ def snapshot():
     }
 
 class Handler(BaseHTTPRequestHandler):
-    def headers(self):
+    def write_headers(self):
         origin = self.headers.get("Origin", "")
         if origin in ALLOWED_ORIGINS:
             self.send_header("Access-Control-Allow-Origin", origin)
@@ -104,8 +104,9 @@ class Handler(BaseHTTPRequestHandler):
             self.send_error(403)
             return
         self.send_response(204)
-        self.headers()
+        self.write_headers()
         self.send_header("Access-Control-Allow-Methods", "GET, OPTIONS")
+        self.send_header("Access-Control-Allow-Private-Network", "true")
         self.send_header("Access-Control-Allow-Headers", "Content-Type")
         self.end_headers()
     def do_GET(self):
